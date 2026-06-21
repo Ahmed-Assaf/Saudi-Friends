@@ -1,0 +1,31 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جمعية أصدقاء السعودية</title>
+  <meta name="description" content="جمعية أصدقاء السعودية - جمعية أهلية مسجلة بالمركز الوطني لتنمية القطاع غير الربحي.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          moc:  { DEFAULT:'#1A7A6B', dark:'#0F5C50', 50:'#EAF4F1', 100:'#D6EAE5' },
+          ink:  '#2B2B2B', muted:'#6B7280', line:'#E6E8EA', soft:'#F5F9F7'
+        },
+        fontFamily: { sans: ['"IBM Plex Sans Arabic"','Tahoma','sans-serif'] },
+        borderRadius: { card:'16px' },
+        maxWidth: { container:'1280px' }
+      }}
+    }
+  </script>
+  
+  <style>
+    body { font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif; color:#2B2B2B; }
+    /* Mobile menu transitions */
+    #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+  </style>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>

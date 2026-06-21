@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جمعية أصدقاء السعودية</title>
+  <meta name="description" content="جمعية أصدقاء السعودية - جمعية أهلية مسجلة بالمركز الوطني لتنمية القطاع غير الربحي.">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          moc:  { DEFAULT:'#1A7A6B', dark:'#0F5C50', 50:'#EAF4F1', 100:'#D6EAE5' },
+          ink:  '#2B2B2B', muted:'#6B7280', line:'#E6E8EA', soft:'#F5F9F7'
+        },
+        fontFamily: { sans: ['"IBM Plex Sans Arabic"','Tahoma','sans-serif'] },
+        borderRadius: { card:'16px' },
+        maxWidth: { container:'1280px' }
+      }}
+    }
+  </script>
+  
+  <style>
+    body { font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif; color:#2B2B2B; }
+    /* Mobile menu transitions */
+    #mobile-menu { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 500px; opacity: 1; }
+  </style>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col relative pb-20 md:pb-0">
+
+    <!-- A. Top Bar -->
+  <div class="bg-soft text-sm border-b border-line py-2 hidden md:block">
+    <div class="max-w-container mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center gap-2 text-muted">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+        <span id="current-date-time">19 يونيو 2026 4:20 م</span>
+      </div>
+      <div class="flex items-center gap-2 text-ink font-medium text-xs">
+        <span>جمعية أهلية مسجّلة بالمركز الوطني لتنمية القطاع غير الربحي — رقم 2058</span>
+        <div class="w-6 h-6 bg-moc/10 rounded-full flex items-center justify-center text-moc text-[10px]">ن</div>
+      </div>
+    </div>
+  </div>
+
+          <!-- B. Main Header -->
+  <header class="bg-white sticky top-0 z-40 border-b border-line shadow-sm relative">
+    <div class="max-w-container mx-auto px-4 py-4 flex justify-between items-center">
+      
+      <!-- Logo -->
+      <a href="./index.html" class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-moc rounded flex items-center justify-center text-white font-bold text-xl">شعار</div>
+        <div class="flex flex-col">
+          <span class="font-bold text-xl text-ink">جمعية أصدقاء السعودية</span>
+          <span class="text-xs text-muted">Saudi Friendship Association</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-2">
+        <a href="./index.html" class="px-4 py-2 text-ink hover:bg-moc-dark hover:text-white font-medium transition-colors rounded-md outline-none">الرئيسية</a>
+
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="nav-btn flex items-center gap-1 w-full px-4 py-2 text-ink hover:bg-moc-dark hover:text-white aria-expanded:bg-moc-dark aria-expanded:text-white font-medium transition-colors rounded-md outline-none">
+            عن الجمعية
+            <span class="caret transition-transform duration-200">▾</span>
+          </button>
+          <div class="dropdown hidden absolute start-0 w-full top-full bg-white shadow-md border-t border-line z-50">
+            <div class="max-w-container mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-8">
+              <a href="./about/about.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">من نحن</a>
+              <a href="./about/secretary.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">كلمة رئيس مجلس الإدارة</a>
+              <a href="./about/strategic-goals.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">الأهداف الاستراتيجية</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="nav-btn flex items-center gap-1 w-full px-4 py-2 text-ink hover:bg-moc-dark hover:text-white aria-expanded:bg-moc-dark aria-expanded:text-white font-medium transition-colors rounded-md outline-none">
+            المركز الإعلامي
+            <span class="caret transition-transform duration-200">▾</span>
+          </button>
+          <div class="dropdown hidden absolute start-0 w-full top-full bg-white shadow-md border-t border-line z-50">
+            <div class="max-w-container mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-8">
+              <a href="./media/news.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">الأخبار</a>
+              <a href="./media/gallery.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">مكتبة الصور</a>
+              <a href="./media/videos.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">مكتبة الفيديو</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="nav-btn flex items-center gap-1 w-full px-4 py-2 text-ink hover:bg-moc-dark hover:text-white aria-expanded:bg-moc-dark aria-expanded:text-white font-medium transition-colors rounded-md outline-none">
+            برامجنا
+            <span class="caret transition-transform duration-200">▾</span>
+          </button>
+          <div class="dropdown hidden absolute start-0 w-full top-full bg-white shadow-md border-t border-line z-50">
+            <div class="max-w-container mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-8">
+              <a href="./programs/programs.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">البرامج الثقافية</a>
+              <a href="./contact/volunteer.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">التطوع</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="nav-btn flex items-center gap-1 w-full px-4 py-2 text-ink hover:bg-moc-dark hover:text-white aria-expanded:bg-moc-dark aria-expanded:text-white font-medium transition-colors rounded-md outline-none">
+            الحوكمة
+            <span class="caret transition-transform duration-200">▾</span>
+          </button>
+          <div class="dropdown hidden absolute start-0 w-full top-full bg-white shadow-md border-t border-line z-50">
+            <div class="max-w-container mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-8">
+              <a href="./governance/policies.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">اللوائح والسياسات</a>
+              <a href="./governance/financial.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">التقارير المالية</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" aria-haspopup="true" aria-expanded="false" class="nav-btn flex items-center gap-1 w-full px-4 py-2 text-ink hover:bg-moc-dark hover:text-white aria-expanded:bg-moc-dark aria-expanded:text-white font-medium transition-colors rounded-md outline-none">
+            التواصل
+            <span class="caret transition-transform duration-200">▾</span>
+          </button>
+          <div class="dropdown hidden absolute start-0 w-full top-full bg-white shadow-md border-t border-line z-50">
+            <div class="max-w-container mx-auto px-4 py-4 flex flex-wrap items-center justify-center gap-8">
+              <a href="./contact/contact.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">اتصل بنا</a>
+              <a href="./contact/inquiry.html" class="text-ink hover:text-moc font-medium whitespace-nowrap">رفع استفسار</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Search & Language -->
+      <div class="hidden lg:flex items-center gap-6">
+        <button class="flex items-center gap-2 text-ink hover:text-moc transition-colors" aria-label="بحث">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          <span class="font-medium">بحث</span>
+        </button>
+        <div class="w-px h-6 bg-line"></div>
+        <button class="flex items-center gap-2 text-ink hover:text-moc transition-colors" aria-label="تغيير اللغة إلى الإنجليزية">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
+          <span class="font-medium">English</span>
+          <span class="caret">▾</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 text-ink hover:bg-soft rounded-md" aria-label="فتح القائمة">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="lg:hidden bg-white border-t border-line">
+      <div class="px-4 py-2 space-y-1">
+        
+        <a href="./index.html" class="block px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft">الرئيسية</a>
+
+        <details class="group [&::-webkit-details-marker]:hidden">
+          <summary class="flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft cursor-pointer list-none">
+            عن الجمعية
+            <span class="caret transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="ps-4 space-y-1 mt-1">
+            <a href="./about/about.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">من نحن</a>
+            <a href="./about/secretary.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">كلمة رئيس مجلس الإدارة</a>
+            <a href="./about/strategic-goals.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">الأهداف الاستراتيجية</a>
+          </div>
+        </details>
+
+        <details class="group [&::-webkit-details-marker]:hidden">
+          <summary class="flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft cursor-pointer list-none">
+            المركز الإعلامي
+            <span class="caret transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="ps-4 space-y-1 mt-1">
+            <a href="./media/news.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">الأخبار</a>
+            <a href="./media/gallery.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">مكتبة الصور</a>
+            <a href="./media/videos.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">مكتبة الفيديو</a>
+          </div>
+        </details>
+
+        <details class="group [&::-webkit-details-marker]:hidden">
+          <summary class="flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft cursor-pointer list-none">
+            برامجنا
+            <span class="caret transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="ps-4 space-y-1 mt-1">
+            <a href="./programs/programs.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">البرامج الثقافية</a>
+            <a href="./contact/volunteer.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">التطوع</a>
+          </div>
+        </details>
+
+        <details class="group [&::-webkit-details-marker]:hidden">
+          <summary class="flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft cursor-pointer list-none">
+            الحوكمة
+            <span class="caret transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="ps-4 space-y-1 mt-1">
+            <a href="./governance/policies.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">اللوائح والسياسات</a>
+            <a href="./governance/financial.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">التقارير المالية</a>
+          </div>
+        </details>
+
+        <details class="group [&::-webkit-details-marker]:hidden">
+          <summary class="flex justify-between items-center px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft cursor-pointer list-none">
+            التواصل
+            <span class="caret transition-transform duration-200 group-open:rotate-180">▾</span>
+          </summary>
+          <div class="ps-4 space-y-1 mt-1">
+            <a href="./contact/contact.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">اتصل بنا</a>
+            <a href="./contact/inquiry.html" class="block px-3 py-2 rounded-md text-sm font-medium text-ink hover:bg-soft">رفع استفسار</a>
+          </div>
+        </details>
+
+        <div class="border-t border-line my-2"></div>
+        <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft">بحث</a>
+        <a href="#" class="block px-3 py-2 rounded-md text-base font-medium text-ink hover:bg-soft">English</a>
+      </div>
+    </div>
+  </header>
+
+
+
+
+
+
+  <!-- C. Main Content -->
+  <main class="flex-grow">
+    <!-- 1. Hero Section -->
+    <section class="relative bg-soft overflow-hidden h-[600px] flex items-center">
+      <!-- Placeholder image for hero bg -->
+      <div class="absolute inset-0 z-0">
+        <div class="w-full h-full bg-moc/10 flex items-center justify-center text-moc/20">
+          <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+        </div>
+      </div>
+      <div class="max-w-container mx-auto px-4 relative z-10 w-full text-center md:text-start">
+        <h1 class="text-4xl md:text-6xl font-bold text-moc mb-4 leading-tight">جمعية أصدقاء السعودية</h1>
+        <p class="text-2xl md:text-3xl text-ink mb-8">صداقة عالمية برؤية سعودية</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <button class="bg-moc text-white px-8 py-3 rounded-md font-bold hover:bg-moc-dark transition-colors text-lg shadow-md">تطوع معنا</button>
+          <button class="bg-white border-2 border-moc text-moc px-8 py-3 rounded-md font-bold hover:bg-soft transition-colors text-lg shadow-sm">عن الجمعية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. "تعريف بالجمعية" tabs section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-moc mb-10 text-center relative pb-3">تعريف بالجمعية
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-moc rounded-full"></span>
+        </h2>
+        
+        <div class="flex flex-wrap justify-center gap-2 mb-8 border-b border-line pb-4" id="tabs-nav">
+          <button class="tab-btn active px-6 py-2 rounded-full font-medium text-sm transition-colors bg-moc text-white" data-target="tab-about">عن الجمعية</button>
+          <button class="tab-btn px-6 py-2 rounded-full font-medium text-sm transition-colors text-ink hover:bg-soft" data-target="tab-vision">الرؤية</button>
+          <button class="tab-btn px-6 py-2 rounded-full font-medium text-sm transition-colors text-ink hover:bg-soft" data-target="tab-mission">الرسالة</button>
+          <button class="tab-btn px-6 py-2 rounded-full font-medium text-sm transition-colors text-ink hover:bg-soft" data-target="tab-goals">الأهداف</button>
+          <button class="tab-btn px-6 py-2 rounded-full font-medium text-sm transition-colors text-ink hover:bg-soft" data-target="tab-values">القيم</button>
+          <button class="tab-btn px-6 py-2 rounded-full font-medium text-sm transition-colors text-ink hover:bg-soft" data-target="tab-sg">الأمين العام</button>
+        </div>
+
+        <div class="bg-soft p-8 rounded-card border border-line min-h-[200px]">
+          <div id="tab-about" class="tab-content block animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">عن الجمعية</h3>
+            <p class="text-muted leading-relaxed">هنا يتم عرض نص "عن الجمعية" من الملحق. تعمل الجمعية على تعزيز صورة المملكة عالمياً وبناء جسور التواصل الثقافي والحضاري مع مختلف شعوب العالم، مساهمة في تحقيق مستهدفات رؤية 2030.</p>
+          </div>
+          <div id="tab-vision" class="tab-content hidden animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">الرؤية</h3>
+            <p class="text-muted leading-relaxed">صداقة عالمية برؤية سعودية. (نص الرؤية من الملحق)</p>
+          </div>
+          <div id="tab-mission" class="tab-content hidden animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">الرسالة</h3>
+            <p class="text-muted leading-relaxed">تقديم نموذج عالمي للتواصل الحضاري والثقافي... (نص الرسالة من الملحق)</p>
+          </div>
+          <div id="tab-goals" class="tab-content hidden animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">الأهداف</h3>
+            <ul class="list-disc list-inside text-muted space-y-2">
+              <li>الهدف الأول من الملحق.</li>
+              <li>الهدف الثاني من الملحق.</li>
+            </ul>
+          </div>
+          <div id="tab-values" class="tab-content hidden animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">القيم</h3>
+            <p class="text-muted leading-relaxed">الاحترام، الشراكة، الانفتاح... (القيم من الملحق)</p>
+          </div>
+          <div id="tab-sg" class="tab-content hidden animate-fade-in">
+            <h3 class="text-xl font-bold text-moc mb-4">الأمين العام</h3>
+            <p class="text-muted leading-relaxed">كلمة الأمين العام للجمعية. (من الملحق)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. "خدمات الجمعية" section -->
+    <section class="py-16 bg-soft">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-moc mb-12 text-center relative pb-3">خدمات الجمعية
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-moc rounded-full"></span>
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div class="bg-white p-8 rounded-card border border-line shadow-sm hover:shadow-md transition-shadow text-center">
+            <div class="w-16 h-16 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-ink mb-3">إثراء</h3>
+            <p class="text-muted text-sm leading-relaxed">وصف خدمة الإثراء من الملحق. تقديم محتوى ثقافي ومعرفي يبرز الوجه المشرق للمملكة.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="bg-white p-8 rounded-card border border-line shadow-sm hover:shadow-md transition-shadow text-center">
+            <div class="w-16 h-16 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-ink mb-3">إرشاد</h3>
+            <p class="text-muted text-sm leading-relaxed">وصف خدمة الإرشاد من الملحق. توجيه وتدريب الكفاءات لتمثيل المملكة بأفضل صورة.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="bg-white p-8 rounded-card border border-line shadow-sm hover:shadow-md transition-shadow text-center">
+            <div class="w-16 h-16 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold text-ink mb-3">إعداد</h3>
+            <p class="text-muted text-sm leading-relaxed">وصف خدمة الإعداد من الملحق. تحضير المبادرات والبرامج المتخصصة لخدمة الزوار والمقيمين.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. "أرقام وإحصائيات" section -->
+    <section class="py-16 bg-moc text-white">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-12 text-center">أرقام وإحصائيات</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center" id="counters-section">
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            </div>
+            <div class="text-4xl font-bold mb-2 flex justify-center items-center gap-1" dir="ltr"><span class="counter" data-target="28000">0</span>+</div>
+            <p class="text-white/80 font-medium">عدد الزوار</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </div>
+            <div class="text-4xl font-bold mb-2 flex justify-center items-center gap-1" dir="ltr"><span class="counter" data-target="115">0</span>+</div>
+            <p class="text-white/80 font-medium">عدد المتطوعين</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+            </div>
+            <div class="text-4xl font-bold mb-2 flex justify-center items-center gap-1" dir="ltr"><span class="counter" data-target="25">0</span>+</div>
+            <p class="text-white/80 font-medium">عدد البرامج</p>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mb-4">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <div class="text-4xl font-bold mb-2 flex justify-center items-center gap-1" dir="ltr"><span class="counter" data-target="5">0</span>+</div>
+            <p class="text-white/80 font-medium">عدد الشراكات</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. "آخر الأخبار" section -->
+    <section class="py-16 bg-white">
+      <div class="max-w-container mx-auto px-4">
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
+          <h2 class="text-3xl font-bold text-moc relative pb-3">آخر الأخبار
+            <span class="absolute bottom-0 right-0 w-24 h-1 bg-moc rounded-full"></span>
+          </h2>
+          <button class="text-moc font-medium hover:text-moc-dark flex items-center gap-2">
+            عرض المزيد
+            <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- News Card 1 -->
+          <div class="bg-white rounded-card overflow-hidden border border-line shadow-sm hover:shadow-md transition-shadow flex flex-col h-full group">
+            <div class="h-48 bg-gray-200 w-full relative overflow-hidden flex items-center justify-center">
+              <svg class="w-12 h-12 text-gray-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+              <div class="absolute top-4 right-4 bg-moc text-white text-xs px-3 py-1 rounded-full font-medium">أخبار الجمعية</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="text-xs text-muted mb-2 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                15 يونيو 2026
+              </div>
+              <h3 class="font-bold text-lg text-ink mb-3 line-clamp-2">توقيع مذكرة تفاهم جديدة لتعزيز التواصل الثقافي</h3>
+              <p class="text-muted text-sm mb-6 line-clamp-3">نص تجريبي لخبر جديد ضمن الأخبار في الموقع، حيث يتحدث هذا النص عن نشاطات الجمعية الأخيرة...</p>
+              <div class="mt-auto">
+                <a href="#" class="text-moc font-medium hover:text-moc-dark text-sm flex items-center gap-1 group-hover:underline">إقرأ المزيد <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></a>
+              </div>
+            </div>
+          </div>
+          <!-- News Card 2 -->
+          <div class="bg-white rounded-card overflow-hidden border border-line shadow-sm hover:shadow-md transition-shadow flex flex-col h-full group">
+            <div class="h-48 bg-gray-200 w-full relative overflow-hidden flex items-center justify-center">
+              <svg class="w-12 h-12 text-gray-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+              <div class="absolute top-4 right-4 bg-moc text-white text-xs px-3 py-1 rounded-full font-medium">فعاليات</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="text-xs text-muted mb-2 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                10 يونيو 2026
+              </div>
+              <h3 class="font-bold text-lg text-ink mb-3 line-clamp-2">إطلاق برنامج إرشاد السياحي للمتطوعين</h3>
+              <p class="text-muted text-sm mb-6 line-clamp-3">نص تجريبي لخبر جديد ضمن الأخبار في الموقع، حيث يتحدث هذا النص عن نشاطات الجمعية الأخيرة...</p>
+              <div class="mt-auto">
+                <a href="#" class="text-moc font-medium hover:text-moc-dark text-sm flex items-center gap-1 group-hover:underline">إقرأ المزيد <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></a>
+              </div>
+            </div>
+          </div>
+          <!-- News Card 3 -->
+          <div class="bg-white rounded-card overflow-hidden border border-line shadow-sm hover:shadow-md transition-shadow flex flex-col h-full group">
+            <div class="h-48 bg-gray-200 w-full relative overflow-hidden flex items-center justify-center">
+              <svg class="w-12 h-12 text-gray-400 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+              <div class="absolute top-4 right-4 bg-moc text-white text-xs px-3 py-1 rounded-full font-medium">مبادرات</div>
+            </div>
+            <div class="p-6 flex flex-col flex-grow">
+              <div class="text-xs text-muted mb-2 flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                05 يونيو 2026
+              </div>
+              <h3 class="font-bold text-lg text-ink mb-3 line-clamp-2">مشاركة الجمعية في معرض الكتاب الدولي</h3>
+              <p class="text-muted text-sm mb-6 line-clamp-3">نص تجريبي لخبر جديد ضمن الأخبار في الموقع، حيث يتحدث هذا النص عن نشاطات الجمعية الأخيرة...</p>
+              <div class="mt-auto">
+                <a href="#" class="text-moc font-medium hover:text-moc-dark text-sm flex items-center gap-1 group-hover:underline">إقرأ المزيد <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. "برامج الجمعية" section -->
+    <section class="py-16 bg-soft">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-moc mb-12 text-center relative pb-3">برامج الجمعية
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-moc rounded-full"></span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Project 1 -->
+          <div class="relative rounded-card overflow-hidden h-80 group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
+            <div class="absolute inset-0 bg-gray-300 flex items-center justify-center text-gray-500">
+               <svg class="w-16 h-16 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+            <div class="absolute top-4 right-4 z-10">
+              <span class="bg-white/95 text-moc text-xs font-bold px-3 py-1 rounded-full shadow-sm">مستمر</span>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full p-6 text-white transform transition-transform group-hover:-translate-y-2 z-10">
+              <h3 class="text-xl font-bold mb-2">برنامج أصدقاء الثقافة</h3>
+              <p class="text-white/80 text-sm mb-4 line-clamp-2">تعزيز التواصل الثقافي مع المقيمين والزوار في المنطقة.</p>
+              <button class="bg-moc text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-moc-dark transition-colors opacity-0 group-hover:opacity-100">تفاصيل المشروع</button>
+            </div>
+          </div>
+          <!-- Project 2 -->
+          <div class="relative rounded-card overflow-hidden h-80 group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
+            <div class="absolute inset-0 bg-gray-300 flex items-center justify-center text-gray-500">
+               <svg class="w-16 h-16 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+            <div class="absolute top-4 right-4 z-10">
+              <span class="bg-white/95 text-moc text-xs font-bold px-3 py-1 rounded-full shadow-sm">قريباً</span>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full p-6 text-white transform transition-transform group-hover:-translate-y-2 z-10">
+              <h3 class="text-xl font-bold mb-2">مبادرة سفراء الوطن</h3>
+              <p class="text-white/80 text-sm mb-4 line-clamp-2">تدريب الشباب لتمثيل المملكة في المحافل الدولية.</p>
+              <button class="bg-moc text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-moc-dark transition-colors opacity-0 group-hover:opacity-100">تفاصيل المشروع</button>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="relative rounded-card overflow-hidden h-80 group cursor-pointer shadow-sm hover:shadow-md transition-shadow">
+            <div class="absolute inset-0 bg-gray-300 flex items-center justify-center text-gray-500">
+               <svg class="w-16 h-16 opacity-50" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zm-5-7l-3 3.72L9 13l-3 4h12l-4-5z"/></svg>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10"></div>
+            <div class="absolute top-4 right-4 z-10">
+              <span class="bg-white/95 text-moc text-xs font-bold px-3 py-1 rounded-full shadow-sm">مكتمل</span>
+            </div>
+            <div class="absolute bottom-0 left-0 w-full p-6 text-white transform transition-transform group-hover:-translate-y-2 z-10">
+              <h3 class="text-xl font-bold mb-2">ملتقى الصداقة الأول</h3>
+              <p class="text-white/80 text-sm mb-4 line-clamp-2">ملتقى سنوي يجمع المهتمين بالتواصل الثقافي من مختلف دول العالم.</p>
+              <button class="bg-moc text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-moc-dark transition-colors opacity-0 group-hover:opacity-100">تفاصيل المشروع</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. "ماذا قالوا عنا" testimonials -->
+    <section class="py-16 bg-white">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-moc mb-12 text-center relative pb-3">ماذا قالوا عنا
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-moc rounded-full"></span>
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-soft p-8 rounded-card border border-line relative shadow-sm hover:shadow-md transition-shadow">
+            <svg class="w-10 h-10 text-moc/20 absolute top-4 right-4" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8.2c.4-2.2 2.3-4 4.8-4V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14h-5.8c.4-2.2 2.3-4 4.8-4V8z"></path></svg>
+            <p class="text-muted leading-relaxed mb-6 mt-4 relative z-10 text-sm">"تجربة رائعة مع جمعية أصدقاء السعودية، برامج هادفة تعكس الوجه الحقيقي للمملكة وتساهم في بناء جسور التواصل المستدام."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-500">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-ink text-sm">عبدالله السعيد</h4>
+                <p class="text-xs text-muted">متطوع في الجمعية</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-soft p-8 rounded-card border border-line relative shadow-sm hover:shadow-md transition-shadow">
+            <svg class="w-10 h-10 text-moc/20 absolute top-4 right-4" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8.2c.4-2.2 2.3-4 4.8-4V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14h-5.8c.4-2.2 2.3-4 4.8-4V8z"></path></svg>
+            <p class="text-muted leading-relaxed mb-6 mt-4 relative z-10 text-sm">"منظمة غير ربحية مميزة تقدم خدمات عالية الجودة في مجال الإرشاد والإثراء الثقافي."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-500">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-ink text-sm">محمد الخالد</h4>
+                <p class="text-xs text-muted">شريك استراتيجي</p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-soft p-8 rounded-card border border-line relative shadow-sm hover:shadow-md transition-shadow">
+            <svg class="w-10 h-10 text-moc/20 absolute top-4 right-4" fill="currentColor" viewBox="0 0 32 32"><path d="M10 8c-3.3 0-6 2.7-6 6v10h10V14H8.2c.4-2.2 2.3-4 4.8-4V8zm18 0c-3.3 0-6 2.7-6 6v10h10V14h-5.8c.4-2.2 2.3-4 4.8-4V8z"></path></svg>
+            <p class="text-muted leading-relaxed mb-6 mt-4 relative z-10 text-sm">"سعيد جداً بالتطوع في برامج الجمعية، اكتسبت مهارات جديدة في التواصل الحضاري وتمثيل المملكة."</p>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-500">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              </div>
+              <div>
+                <h4 class="font-bold text-ink text-sm">سارة أحمد</h4>
+                <p class="text-xs text-muted">مستفيدة من البرامج</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. "تواصل معنا" section -->
+    <section class="py-16 bg-soft">
+      <div class="max-w-container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-moc mb-12 text-center relative pb-3">تواصل معنا
+          <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-24 h-1 bg-moc rounded-full"></span>
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 bg-white rounded-card overflow-hidden shadow-sm border border-line">
+          <!-- Info Cards -->
+          <div class="p-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Location -->
+            <div class="bg-soft p-6 rounded-lg text-center border border-line hover:border-moc transition-colors">
+              <div class="w-12 h-12 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              </div>
+              <h4 class="font-bold text-ink mb-2">العنوان</h4>
+              <p class="text-muted text-sm leading-relaxed">الأحساء - المبرز - السلام الثاني - 36422</p>
+            </div>
+            <!-- Phone -->
+            <div class="bg-soft p-6 rounded-lg text-center border border-line hover:border-moc transition-colors">
+              <div class="w-12 h-12 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              </div>
+              <h4 class="font-bold text-ink mb-2">رقم الجوال</h4>
+              <p class="text-muted text-sm leading-relaxed" dir="ltr">+966 50 000 0000</p>
+            </div>
+            <!-- Email -->
+            <div class="bg-soft p-6 rounded-lg text-center border border-line hover:border-moc transition-colors">
+              <div class="w-12 h-12 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+              </div>
+              <h4 class="font-bold text-ink mb-2">البريد الإلكتروني</h4>
+              <p class="text-muted text-sm leading-relaxed">info@saudifriendship.org</p>
+            </div>
+            <!-- Hours -->
+            <div class="bg-soft p-6 rounded-lg text-center border border-line hover:border-moc transition-colors">
+              <div class="w-12 h-12 bg-moc/10 text-moc rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              </div>
+              <h4 class="font-bold text-ink mb-2">ساعات العمل</h4>
+              <p class="text-muted text-sm leading-relaxed">الأحد - الخميس<br>8:00 صباحاً - 4:00 مساءً</p>
+            </div>
+          </div>
+          
+          <!-- Map -->
+          <div class="h-64 lg:h-auto min-h-[300px]">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113943.43575952409!2d49.52980838321034!3d25.385750014073053!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e379058b859942d%3A0xcda65dfec031a021!2sAl%20Mubarraz%20Saudi%20Arabia!5e0!3m2!1sen!2s!4v1718840250000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- D. Footer -->
+  <footer class="bg-white border-t border-line mt-auto">
+    <div class="max-w-container mx-auto px-4 pt-12 pb-6">
+      
+      <!-- Feedback Section -->
+      <div class="flex flex-col sm:flex-row justify-between items-center pb-8 border-b border-line mb-8 gap-4">
+        <div class="text-sm text-muted">
+          تاريخ آخر تعديل : 19/06/2026 - 04:20 م بتوقيت السعودية
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="text-sm font-medium">هل كانت هذه الصفحة مفيدة؟</span>
+          <div class="flex gap-2">
+            <button class="bg-moc text-white px-6 py-2 rounded-md text-sm font-medium hover:bg-moc-dark transition-colors">نعم</button>
+            <button class="bg-white border border-line text-ink px-6 py-2 rounded-md text-sm font-medium hover:bg-soft transition-colors">لا</button>
+          </div>
+          <span class="text-xs text-muted ms-4">17.83% من المستخدمين قالوا نعم من 129 تعليقات</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <!-- Col 1 -->
+        <div>
+          <h3 class="font-bold text-lg mb-6 relative pb-2 inline-block">
+            نظرة عامة
+            <span class="absolute bottom-0 start-0 w-1/2 h-1 bg-moc rounded-full"></span>
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="./about/about.html" class="footer-link">من نحن</a></li>
+            <li><a href="./about/secretary.html" class="footer-link">كلمة رئيس مجلس الإدارة</a></li>
+            <li><a href="#" class="footer-link">الهيئات الثقافية</a></li>
+            <li><a href="#" class="footer-link">البيانات المفتوحة</a></li>
+            <li><a href="./media/news.html" class="footer-link">الأخبار</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2 -->
+        <div>
+          <h3 class="font-bold text-lg mb-6 relative pb-2 inline-block">
+            الدعم والمساعدة
+            <span class="absolute bottom-0 start-0 w-1/2 h-1 bg-moc rounded-full"></span>
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link">تسجيل الموردين</a></li>
+            <li><a href="./contact/contact.html" class="footer-link">تواصل معنا</a></li>
+            <li><a href="./contact/inquiry.html" class="footer-link">الأسئلة الشائعة</a></li>
+            <li><a href="#" class="footer-link">التوظيف</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div>
+          <h3 class="font-bold text-lg mb-6 relative pb-2 inline-block">
+            روابط مهمة
+            <span class="absolute bottom-0 start-0 w-1/2 h-1 bg-moc rounded-full"></span>
+          </h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="footer-link flex items-center gap-2">المنصة الوطنية الموحدة <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></a></li>
+            <li><a href="#" class="footer-link flex items-center gap-2">منصة البيانات المفتوحة <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></a></li>
+            <li><a href="#" class="footer-link flex items-center gap-2">الاستراتيجية الوطنية للبيانات <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></a></li>
+            <li><a href="#" class="footer-link flex items-center gap-2">رؤية السعودية 2030 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4 -->
+        <div>
+          <h3 class="font-bold text-lg mb-6 relative pb-2 inline-block">
+            وسائل التواصل الاجتماعي
+            <span class="absolute bottom-0 start-0 w-1/2 h-1 bg-moc rounded-full"></span>
+          </h3>
+          <div class="grid grid-cols-3 gap-3 mb-8 w-fit">
+            <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+            <a href="#" class="social-icon" aria-label="Instagram">ig</a>
+            <a href="#" class="social-icon" aria-label="Facebook">fb</a>
+            <a href="#" class="social-icon" aria-label="X">x</a>
+            <a href="#" class="social-icon" aria-label="TikTok">tk</a>
+            <a href="#" class="social-icon" aria-label="Snapchat">sc</a>
+            <a href="#" class="social-icon" aria-label="YouTube">yt</a>
+            <a href="#" class="social-icon" aria-label="WhatsApp">wa</a>
+          </div>
+
+          <h3 class="font-bold text-lg mb-4">النشرة البريدية</h3>
+          <form class="flex gap-2">
+            <input type="email" placeholder="البريد الإلكتروني" class="flex-1 bg-soft border border-line rounded-md px-4 py-2 text-sm focus:outline-none focus:border-moc focus:ring-1 focus:ring-moc w-full" required>
+            <button type="submit" class="bg-moc text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-moc-dark transition-colors">اشترك</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Footer -->
+      <div class="border-t border-line pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        <div class="flex items-center gap-6">
+          <div class="w-24 h-12 bg-gray-200 rounded flex items-center justify-center text-xs text-muted">Vision 2030</div>
+          <div class="w-24 h-12 bg-moc/10 rounded flex items-center justify-center text-xs text-moc font-bold">شعار الجمعية</div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-4 md:gap-8 text-sm">
+          <span class="text-muted">© 2026 جميع الحقوق محفوظة لجمعية أصدقاء السعودية</span>
+          <div class="flex gap-4">
+            <a href="#" class="hover:text-moc transition-colors">خريطة الموقع</a>
+            <span class="text-line">|</span>
+            <a href="#" class="hover:text-moc transition-colors">شروط الاستخدام</a>
+            <span class="text-line">|</span>
+            <a href="./governance/policies.html" class="hover:text-moc transition-colors">سياسة الخصوصية</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- E. Floating Buttons -->
+  <!-- Left Side: Accessibility Tools -->
+  <div class="fixed start-0 top-1/2 -translate-y-1/2 flex flex-col gap-2 z-50">
+    <button class="bg-moc text-white w-10 h-10 flex items-center justify-center rounded-e-lg shadow-lg hover:bg-moc-dark transition-colors" aria-label="أدوات الوصول - التباين" title="التباين">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+    </button>
+    <button class="bg-moc text-white w-10 h-10 flex items-center justify-center rounded-e-lg shadow-lg hover:bg-moc-dark transition-colors" aria-label="أدوات الوصول - تكبير النص" title="تكبير النص">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" /></svg>
+    </button>
+  </div>
+
+  <!-- Right Side: Contact / WhatsApp -->
+  <div class="fixed end-6 bottom-6 flex flex-col gap-4 z-50">
+    <button class="bg-moc text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center hover:scale-105 transition-transform" aria-label="تواصل معنا عبر واتساب">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
+    </button>
+  </div>
+
+  <!-- F. Cookie Consent Window -->
+  <div id="cookie-consent" class="fixed bottom-0 start-0 w-full bg-white border-t border-line shadow-[0_-4px_10px_rgba(0,0,0,0.05)] z-[60] transform transition-transform duration-300">
+    <div class="max-w-container mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="text-sm text-ink flex-1 text-center sm:text-start">
+        يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربة المستخدم. باستمرارك في تصفح الموقع، فإنك توافق على استخدامنا لملفات تعريف الارتباط.
+        <a href="#" class="text-moc font-medium hover:underline">اقرأ المزيد عن سياسة الخصوصية</a>
+      </p>
+      <button id="accept-cookies" class="bg-moc text-white px-8 py-2 rounded-md font-medium hover:bg-moc-dark transition-colors whitespace-nowrap">
+        موافق
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
